@@ -8,7 +8,7 @@ function App() {
   const [count, setCount] = useState(0)
 
   const handleLogin = () => {
-    window.location.href = "http://localhost:3000/auth/google"
+    window.location.href = "http://localhost:8000/auth/google"
   }
   return (
     <>

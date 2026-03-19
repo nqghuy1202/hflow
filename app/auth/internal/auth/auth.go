@@ -24,7 +24,7 @@ func NewAuth() {
 	}
 
 	googleClientId := os.Getenv("163370877941-5mb6bndj83j2p9o5ggigbognfk0of4ka.apps.googleusercontent.com")
-	googleClientSecret := os.Getenv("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")
+	googleClientSecret := os.Getenv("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")
 
 	store := sessions.NewCookieStore([]byte(key))
 	store.MaxAge(MaxAge)
