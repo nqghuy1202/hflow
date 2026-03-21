@@ -20,8 +20,8 @@ oauth:
     client_secret: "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"
     callback_url: "http://localhost:8000/auth/google/callback"
   github:
-    client_id: "YOUR_CLIENT_ID"
-    client_secret: "YOUR_SECRET"
+    client_id: "Iv23lipZ4IY0nsDeW5EY"
+    client_secret: "b1983879e65c2bd6ee309d38a41a8711fd4f7cf5"
     callback_url: "http://localhost:8000/auth/github/callback"
 session_secret: "random-32-char-secret-key-here"
 jwt_secret: "your-jwt-secret"

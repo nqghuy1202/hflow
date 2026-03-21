@@ -7,8 +7,8 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
 
-  const handleLogin = () => {
-    window.location.href = "http://localhost:8000/auth/google"
+  const handleLogin = (provider: string) => {
+    window.location.href = `http://localhost:8000/auth/${provider}`
   }
   return (
     <>
@@ -31,8 +31,11 @@ function App() {
           Count is {count}
         </button>
         <div>
-          <button onClick={handleLogin}>
+          <button onClick={() => handleLogin('google')} className="login-button">
             Login with Google
+          </button>
+          <button onClick={() => handleLogin('github')} className="login-button">
+            Login with GitHub
           </button>
         </div>
       </section>
