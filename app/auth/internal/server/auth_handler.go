@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	nethttp "net/http"
 
 	"github.com/go-kratos/kratos/v2/transport/http"
 	"github.com/markbates/goth/gothic"
@@ -39,7 +40,7 @@ func (h *AuthHandler) getAuthCallbackFunction(ctx http.Context) error {
 	// return user
 	token := user.Email
 
-	http.Redirector(w, r, "http://localhost:5173?token="+token, http.StatusTemporaryRedirect)
+	nethttp.Redirect(w, r, "http://localhost:5173?token="+token, nethttp.StatusFound)
 	return nil
 
 }

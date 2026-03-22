@@ -1,27 +1,27 @@
-# server:
-#   http:
-#     addr: 0.0.0.0:8000
-#     timeout: 1s
-#   grpc:
-#     addr: 0.0.0.0:9000
-#     timeout: 1s
-# data:
-#   database:
-#     driver: mysql
-#     source: root:root@tcp(127.0.0.1:3306)/test?parseTime=True&loc=Local
-#   redis:
-#     addr: 127.0.0.1:6379
-#     read_timeout: 0.2s
-#     write_timeout: 0.2s
+server:
+  http:
+    addr: 0.0.0.0:8000
+    timeout: 1s
+  grpc:
+    addr: 0.0.0.0:8000
+    timeout: 1s
+data:
+  database:
+    driver: mysql
+    source: root:root@tcp(127.0.0.1:3306)/test?parseTime=True&loc=Local
+  redis:
+    addr: 127.0.0.1:6379
+    read_timeout: 0.2s
+    write_timeout: 0.2s
 
 oauth:
   google:
     client_id: "163370877941-5mb6bndj83j2p9o5ggigbognfk0of4ka.apps.googleusercontent.com"
-    client_secret: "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"
-    callback_url: "http://localhost:3000/auth/google/callback"
+    client_secret: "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"
+    callback_url: "http://localhost:8000/auth/google/callback"
   github:
-    client_id: "YOUR_CLIENT_ID"
-    client_secret: "YOUR_SECRET"
-    callback_url: "http://localhost:3000/auth/github/callback"
+    client_id: "Iv23lipZ4IY0nsDeW5EY"
+    client_secret: "b1983879e65c2bd6ee309d38a41a8711fd4f7cf5"
+    callback_url: "http://localhost:8000/auth/github/callback"
 session_secret: "random-32-char-secret-key-here"
 jwt_secret: "your-jwt-secret"

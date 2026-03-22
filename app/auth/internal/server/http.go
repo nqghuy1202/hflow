@@ -33,9 +33,9 @@ func NewHTTPServer(c *conf.Server, greeter *service.GreeterService, logger log.L
 	store := sessions.NewCookieStore([]byte(key))
 	gothic.Store = store
 	googleClientId := os.Getenv("163370877941-5mb6bndj83j2p9o5ggigbognfk0of4ka.apps.googleusercontent.com")
-	googleClientSecret := os.Getenv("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")
+	googleClientSecret := os.Getenv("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")
 	goth.UseProviders(
-		google.New(googleClientId, googleClientSecret, "http://localhost:3000/auth/google/callback"),
+		google.New(googleClientId, googleClientSecret, "http://localhost:8000/auth/google/callback"),
 	)
 	var opts = []http.ServerOption{
 		http.Middleware(
@@ -59,7 +59,7 @@ func NewHTTPServer(c *conf.Server, greeter *service.GreeterService, logger log.L
 	}
 
 	// googleClientId := os.Getenv("163370877941-5mb6bndj83j2p9o5ggigbognfk0of4ka.apps.googleusercontent.com")
-	// googleClientSecret := os.Getenv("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")
+	// googleClientSecret := os.Getenv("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")
 
 	// store := sessions.NewCookieStore([]byte(key))
 	// store.MaxAge(MaxAge)
@@ -71,7 +71,7 @@ func NewHTTPServer(c *conf.Server, greeter *service.GreeterService, logger log.L
 	// gothic.Store = store
 
 	// goth.UseProviders(
-	// 	google.New(googleClientId, googleClientSecret, "http://localhost:3000/auth/google/callback"),
+	// 	google.New(googleClientId, googleClientSecret, "http://localhost:8000/auth/google/callback"),
 	// )
 	srv := http.NewServer(
 		http.Address(c.Http.Addr),
