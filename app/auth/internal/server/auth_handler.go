@@ -2,15 +2,16 @@ package server
 
 import (
 	"context"
+	"net/http"
 
-	"github.com/go-kratos/kratos/v2/transport/http"
+	kratoshttp "github.com/go-kratos/kratos/v2/transport/http"
 	"github.com/markbates/goth/gothic"
 )
 
 type AuthHandler struct {
 }
 
-func (h *AuthHandler) beginAuth(ctx http.Context) error {
+func (h *AuthHandler) beginAuth(ctx kratoshttp.Context) error {
 	provider := ctx.Vars()["provider"]
 	w := ctx.Response()
 	r := ctx.Request()
@@ -22,7 +23,7 @@ func (h *AuthHandler) beginAuth(ctx http.Context) error {
 	return nil
 }
 
-func (h *AuthHandler) getAuthCallbackFunction(ctx http.Context) error {
+func (h *AuthHandler) getAuthCallbackFunction(ctx kratoshttp.Context) error {
 	provider := ctx.Vars()["provider"]
 	w := ctx.Response()
 	r := ctx.Request()
@@ -39,7 +40,7 @@ func (h *AuthHandler) getAuthCallbackFunction(ctx http.Context) error {
 	// return user
 	token := user.Email
 
-	http.Redirector(w, r, "http://localhost:5173?token="+token, http.StatusTemporaryRedirect)
+	http.Redirect(w, r, "http://localhost:5173?token="+token, http.StatusFound)
 	return nil
 
 }
